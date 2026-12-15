@@ -87,7 +87,7 @@ class PropertyReflectionHelper
 
         $propertyReflection->isAllowsNull = $type->allowsNull();
         $propertyReflection->isHasDefaultValue = $reflectionProperty->hasDefaultValue();
-        $propertyReflection->defaultValue = $reflectionProperty->getDefaultValue();
+        $propertyReflection->defaultValue = $propertyReflection->isHasDefaultValue ? $reflectionProperty->getDefaultValue() : null;
 
         $propertyReflection->type = $type->getName();
         $propertyReflection->isBuiltin = $type->isBuiltin();
