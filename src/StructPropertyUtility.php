@@ -89,7 +89,7 @@ class StructPropertyUtility
         $structureProperty->isBuiltin = $type->isBuiltin();
 
         $structureProperty->hasDefaultValue = $property->hasDefaultValue();
-        $structureProperty->defaultValue = $property->getDefaultValue();
+        $structureProperty->defaultValue = $structureProperty->hasDefaultValue ? $property->getDefaultValue() : null;
         self::readDefaultValueFromAttributes($property, $structureProperty);
         return $structureProperty;
     }
